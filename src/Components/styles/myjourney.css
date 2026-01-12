@@ -1,0 +1,216 @@
+.experience{
+    position: relative;
+    padding: 40px 20px;
+    background: #0d0d0d;
+    min-height: 100vh;
+    color: #f1f1f1;
+    font-family: "Segoe UI", sans-serif;
+}
+.back-arrow{
+    margin-bottom: 20px;
+}
+.back-arrow a{
+    font-size: 1rem;
+    transition: color 0.2s ease;
+}
+.back-arrow a:hover{
+    color: var(--primary);
+}
+.title{
+    font-size: 2.5rem;
+    margin-bottom: 60px;
+    color: var(--primary-2);
+    text-align: center;
+    text-shadow: 0 0 10px rgba(142, 240, 255, 0.4);
+}
+.timeline{
+    position: relative;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+.timeline .line{
+    position: absolute;
+    width: 4px;
+    background: linear-gradient(to bottom, #8ef0ff, #c6ff7a);
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    margin-left: -2px;
+    z-index: 1;
+    transform: translateX(-50%);
+    animation: growLine 2s ease-out forwards;
+}
+@keyframes growLine{
+    from{
+        height: 0;
+    }
+    to{
+        height: 100%;
+    }
+}
+.timeline-item{
+    padding: 20px;
+    position: relative;
+    width: 50%;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.7s ease-out;
+}
+.timeline-item.visible{
+    opacity: 1;
+    transform: translateY(0);
+}
+.timeline-item.left{
+    left: 0;
+    text-align: right;
+}
+.timeline-item.right{
+    left: 50%;
+    text-align: left;
+}
+.timeline-item .content{
+    background: #1a1a1a;
+    color: #e1e1e1;
+    padding: 20px;
+    border-radius: 10px;
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    border-left: 4px solid #8ef0ff;
+    border-right: 4px solid #8ef0ff;
+    transition: transform 0.3s ease;
+}
+.timeline-item.right .content{
+    border-left: 4px solid #c6ff7a;
+    border-right: 4px solid #c6ff7a;
+}
+.timeline-item .content:hover{
+    transform: translateY(-5px);
+}
+.timeline-item .icon{
+    font-size: 1.8rem;
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+.role-icon {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    vertical-align: middle;
+    margin-right: 10px;
+}
+.timeline-item .dot{
+    width: 20px;
+    height: 20px;
+    background: #8ef0ff;
+    border: 3px solid #0d0d0d;
+    border-radius: 50%;
+    position: absolute;
+    top: 25px;
+    z-index: 3;
+}
+.timeline-item.timeline-item.left .dot{
+    right: 2px;
+}
+.timeline-item.right .dot{
+    left: -22px;
+}
+.timeline-item h3{
+    margin: 0 0 5px;
+    font-size: 1.3rem;
+    color: #fff;
+}
+.timeline-item .company{
+    display: block;
+    font-weight: bold;
+    color: #c6ff7a;
+}
+.timeline-item .period{
+    display: block;
+    font-size: 0.9rem;
+    color: #aaa;
+    margin-bottom: 10px;
+}
+
+@media (max-width: 768px){
+    .timeline-item{
+        width: 100%;
+        left: 0 !important;
+        text-align: left;
+        padding-left: 40px;
+        padding-right: 25px;
+    }
+    .timeline .line{
+        left: 20px;
+    }
+    .timeline-item .content{
+        border-left: 4px solid #8ef0ff;
+        border-right: none;
+    }
+
+}
+@media (max-width: 480px){
+    .timeline{
+        padding: 10px 0;
+    }
+    .timeline .line{
+        left: 20px;
+        transform: none;
+    }
+    .timeline-item{
+        width: 100%;
+        left: 0 !important;
+        text-align: left;
+        padding-left: 40px;
+        padding-right: 15px;
+    }
+    .timeline-item .dot{
+        left: -22px;
+        right: auto;
+    }
+    .timeline-item.left .dot{
+        left: -12px;
+    }
+    .timeline-item.right .dot{
+        left: -13px;
+    }
+    .title{
+        font-size: 1.8rem;
+    }
+}
+@media (min-width: 769px) and (max-width: 1024px){
+    .timeline{
+        max-width: 900px;
+    }
+    .timeline-item{
+        width: 50%;
+        padding: 15px;
+    }
+    .title{
+        font-size: 2.2rem;
+    }
+}
+@media (min-width: 1025px) and (max-width: 1440px){
+    .timeline{
+        max-width: 1100px;
+    }
+    .title{
+        font-size: 2.5rem;
+    }
+}
+@media (min-width: 1441px){
+    .timeline{
+        max-width: 1400px;
+    }
+    .timeline-item{
+        padding: 25px;
+    }
+    .title{
+        font-size: 3rem;
+    }
+}
+
+.experience::before, .experience::after, .timeline::before, .timeline::after{
+    content: none !important;
+}
